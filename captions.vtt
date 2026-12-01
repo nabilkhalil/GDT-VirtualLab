@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:08.040
+Welcome to the GD and T Virtual Lab, an interactive three-dimensional laboratory for geometric dimensioning and tolerancing.
+
+2
+00:00:08.060 --> 00:00:15.991
+It teaches ASME Y14.5 concepts through machining, inspection and assembly, and every dimension is in millimetres.
+
+3
+00:00:16.011 --> 00:00:23.319
+There is no login and nothing to install. It runs in the browser, and every number you see is calculated by the model, not typed in.
+
+4
+00:00:23.339 --> 00:00:26.778
+This video shows how to use it, module by module.
+
+5
+00:00:27.927 --> 00:00:30.204
+The screen has four working areas.
+
+6
+00:00:30.224 --> 00:00:36.204
+Across the top, seven buttons select the module, from the two-block assembly to the assessment tools.
+
+7
+00:00:36.224 --> 00:00:44.515
+On the left, the parameters you may change: sizes, tolerances, material condition modifiers, and the manufactured deviation of each feature.
+
+8
+00:00:44.535 --> 00:00:54.281
+In the centre, the three-dimensional view. Drag to orbit, scroll to zoom, and use the view switches for tolerance zones, section, exploded and transparent views.
+
+9
+00:00:54.301 --> 00:01:02.220
+On the right, the engineering drawing with its feature control frames, and the independent outcomes for size, position, gage and assembly.
+
+10
+00:01:02.240 --> 00:01:07.942
+At the bottom, four tabs: calculations, guided mode, experiment mode, and verification.
+
+11
+00:01:07.962 --> 00:01:13.943
+The learning guide in the header holds the objectives, the procedure and the reflection questions for the module you are in.
+
+12
+00:01:13.963 --> 00:01:19.805
+Every lab repeats this same layout, so once you can read one screen, you can read all seven.
+
+13
+00:01:20.955 --> 00:01:26.924
+Lab one is the two-block assembly: an upper block with two holes, lowered onto two fixed pins.
+
+14
+00:01:26.944 --> 00:01:31.961
+Set the hole and pin limits, the position tolerance, and the material condition modifier.
+
+15
+00:01:31.981 --> 00:01:36.707
+Then move the actual holes off their basic position, and change their actual size.
+
+16
+00:01:36.727 --> 00:01:47.445
+The calculation tab works through every step: size limits, maximum and least material condition, the true position deviation, and the bonus tolerance that material condition allows.
+
+17
+00:01:47.465 --> 00:01:55.674
+The fixed gage check is separate, and this is the teaching point: a part can pass its position tolerance and still fail the functional gage.
+
+18
+00:01:55.694 --> 00:02:02.139
+Press insertion animation to see whether the blocks assemble, and read the minimum clearance for each hole and pin.
+
+19
+00:02:02.159 --> 00:02:06.669
+Then change the placement mode. A conforming part does not always assemble.
+
+20
+00:02:07.820 --> 00:02:12.628
+Lab two builds a datum reference frame from locators on a CNC locating plate.
+
+21
+00:02:12.648 --> 00:02:20.033
+Place three locators on the primary face, two on the secondary, and one on the tertiary, in the order of the feature control frame.
+
+22
+00:02:20.053 --> 00:02:27.346
+The degrees of freedom table shows which of the six are still free, and all six must be removed before a frame exists.
+
+23
+00:02:27.366 --> 00:02:34.813
+Now try a collinear primary layout. The plate is free to rotate, and the remaining degree of freedom is reported with a reason.
+
+24
+00:02:34.833 --> 00:02:42.079
+Switch to the machining scene to add work offset, vice and spindle tram errors, then inspect the result three ways.
+
+25
+00:02:42.099 --> 00:02:51.775
+Method A ignores alignment, method B aligns to the datums, and method C uses a functional gage. They do not always agree, and the comparison table shows why.
+
+26
+00:02:51.795 --> 00:02:57.022
+Ten experiments follow, each asking you to predict the outcome before it is revealed.
+
+27
+00:02:58.171 --> 00:03:01.458
+Lab three isolates position and material condition.
+
+28
+00:03:01.478 --> 00:03:09.908
+Choose a case: the flange coupling pattern, the manifold wall at least material condition, or the bearing housing at regardless of feature size.
+
+29
+00:03:09.928 --> 00:03:17.650
+Set the deviation and the inclination of the feature axis, and read the size, position and virtual condition results side by side.
+
+30
+00:03:17.670 --> 00:03:24.661
+The graphs tab plots the allowed tolerance against the actual size, so you can see exactly where bonus stops helping.
+
+31
+00:03:24.681 --> 00:03:31.532
+The feature control frame builder assembles a frame symbol by symbol, then explains what each symbol changes.
+
+32
+00:03:31.552 --> 00:03:37.092
+Ten experiments with assessment questions follow, in the same format as every other lab.
+
+33
+00:03:38.242 --> 00:03:42.040
+Lab four designs a functional gage in ten guided steps.
+
+34
+00:03:42.060 --> 00:03:51.001
+Select the component, interpret the drawing, fix the datum precedence and the simulators, then compute maximum material condition and virtual condition.
+
+35
+00:03:51.021 --> 00:03:55.817
+The gage element size and its basic position follow directly from those numbers.
+
+36
+00:03:55.837 --> 00:04:02.506
+Assemble the gage and insert the part. Go and no-go decisions are reported, and the part size still has to be checked separately.
+
+37
+00:04:02.526 --> 00:04:08.890
+Four modes, guided, experiment, challenge and quality inspector, change how much help you are given.
+
+38
+00:04:08.910 --> 00:04:19.071
+The virtual CMM takes points and fits them by least squares with probe compensation, while the instruments tab adds resolution and uncertainty for conventional tools.
+
+39
+00:04:20.221 --> 00:04:24.843
+Lab five covers form, orientation and runout on five workpieces.
+
+40
+00:04:24.863 --> 00:04:34.454
+Choose a category, then a case: a stepped shaft on a rotating spindle, a mounting plate, a bearing housing, an L bracket, or a thin-wall pocket.
+
+41
+00:04:34.474 --> 00:04:44.820
+Switch individual turning errors, such as eccentricity, bend, ovality, lobing and waves, and watch circularity, runout and cylindricity respond.
+
+42
+00:04:44.840 --> 00:04:51.041
+Circular runout and total runout differ only by how much of the surface the indicator sweeps, and the results show it.
+
+43
+00:04:51.061 --> 00:04:58.667
+The graphs tab draws polar and indicator plots, and the surface map shows the same deviation over the whole surface or in section.
+
+44
+00:04:58.687 --> 00:05:02.462
+Twelve experiments follow, each with a prediction and a check.
+
+45
+00:05:03.612 --> 00:05:14.956
+Lab six puts the same engine inside five industrial components: a hydraulic manifold, a five-axis blade, a gear and shaft, a punch and die, and a bearing and shaft.
+
+46
+00:05:14.976 --> 00:05:21.352
+Click a feature control frame in the drawing to highlight the feature in three dimensions and its row in the results.
+
+47
+00:05:21.372 --> 00:05:27.991
+The process plan runs the setups in order, so a setup error propagates into every characteristic it affects.
+
+48
+00:05:28.011 --> 00:05:35.210
+The stack-up tab compares worst case, root sum square, and a seeded Monte Carlo, with the distributions made explicit.
+
+49
+00:05:35.230 --> 00:05:44.079
+Statistics, surface deviation and seven troubleshooting scenarios follow, and the report tab exports the results as CSV or JSON.
+
+50
+00:05:45.229 --> 00:05:48.133
+Lab seven is the assessment and course layer.
+
+51
+00:05:48.153 --> 00:05:54.737
+Practise any question template with instant feedback, or work a virtual practical task with a measurement panel.
+
+52
+00:05:54.757 --> 00:06:01.388
+In my assessments, the paper is generated in your browser, answers save automatically, and one submission is recorded.
+
+53
+00:06:01.408 --> 00:06:07.504
+Enter your profile, track progress by topic, and build a structured lab report from the views you captured.
+
+54
+00:06:07.524 --> 00:06:13.458
+As lecturer, build an assessment with levels, modules, practicals and a deadline, then publish it.
+
+55
+00:06:13.478 --> 00:06:21.421
+Export marks, topic competency and course outcome attainment as CSV, and generate the Moodle grade import template.
+
+56
+00:06:21.441 --> 00:06:29.013
+In standalone mode all data stays in this browser, so treat it as a learning tool, not a secure examination system.
+
+57
+00:06:30.163 --> 00:06:37.699
+To place a lab inside your own course page, add embed equals one and the lab name to the link, then put it in an iframe.
+
+58
+00:06:37.719 --> 00:06:41.680
+Embed mode hides the header, so students see only the simulator.
+
+59
+00:06:41.700 --> 00:06:49.224
+For assessed work, give students the standalone link instead, because browsers can restrict storage inside an embedded page.
+
+60
+00:06:49.244 --> 00:06:54.946
+Press capture view for report in any lab to keep the drawing and the three-dimensional view for the lab report.
+
+61
+00:06:54.966 --> 00:07:02.239
+That is the whole tour. Choose a lab, read the drawing, change one parameter, predict the outcome, then check it.
+
+62
+00:07:02.259 --> 00:07:07.636
+The guides, the verification report and the deployment notes are all included with the release.

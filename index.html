@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GD&amp;T Virtual Lab — interactive instruction</title>
+<style>
+:root{--bg:#070b14;--panel:#0d1424;--panel2:#111a2c;--line:#1e2a3e;--ink:#e8eef9;--grey:#93a3b8;--cy:#22b8d4;--am:#f5aa28;--gr:#28c86e;--rd:#f0465f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--cy)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr) 330px;grid-template-rows:100vh;gap:0;height:100vh;overflow:hidden}
+.col{overflow:auto;border-right:1px solid var(--line);height:100vh;min-height:0}
+.col.left{display:flex;flex-direction:column;overflow:hidden}
+#chap{overflow:auto;flex:1 1 auto;min-height:0}
+.col.right{border-right:0;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+#tr{overflow:auto;flex:1 1 auto;min-height:0}
+.hd{padding:16px 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.hd h1{margin:0;font-size:15px;letter-spacing:.02em}
+.hd p{margin:3px 0 0;font-size:12px;color:var(--grey)}
+.mid{display:flex;flex-direction:column;min-width:0;height:100vh}
+.stage{background:#000;position:relative;flex:0 0 auto}
+video{display:block;width:100%;max-height:calc(100vh - 210px);background:#000;aspect-ratio:16/9;object-fit:contain}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--cy)}
+button.primary{background:var(--cy);color:#04121a;border-color:var(--cy);font-weight:650}
+.track{flex:1;height:6px;background:#1b263a;border-radius:3px;position:relative;cursor:pointer;min-width:140px}
+.track .fill{position:absolute;inset:0 auto 0 0;background:var(--cy);border-radius:3px;width:0}
+.track .tick{position:absolute;top:-4px;width:2px;height:14px;background:#31415c}
+.t{font-variant-numeric:tabular-nums;font-size:12px;color:var(--grey)}
+.ch{display:flex;gap:11px;padding:12px 14px;border-bottom:1px solid rgba(30,42,62,.7);cursor:pointer;align-items:flex-start}
+.ch:hover{background:#0f1728}
+.ch.on{background:#10243a;box-shadow:inset 3px 0 0 var(--cy)}
+.ch .no{font-size:11px;color:var(--cy);font-weight:750;padding-top:3px;letter-spacing:.08em}
+.ch .tt{font-size:13.5px;font-weight:600;line-height:1.35}
+.ch .ss{font-size:11.5px;color:var(--grey);margin-top:2px}
+.ch .dur{font-size:11px;color:#61708a;margin-left:auto;padding-top:3px}
+.tr{padding:10px 14px;font-size:12.8px;color:#b9c6d9;border-bottom:1px solid rgba(30,42,62,.5);cursor:pointer;line-height:1.45}
+.tr:hover{background:#0f1728;color:var(--ink)}
+.tr.on{color:var(--ink);background:#12283f;box-shadow:inset 3px 0 0 var(--am)}
+.tr .ts{color:#61708a;font-variant-numeric:tabular-nums;margin-right:7px;font-size:11px}
+.below{padding:12px 16px 16px;border-top:1px solid var(--line);background:var(--panel);flex:0 0 auto}
+.below h2{font-size:12px;letter-spacing:.12em;color:var(--grey);text-transform:uppercase;margin:0 0 8px}
+.lab{display:block;text-decoration:none;padding:11px 13px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:var(--panel)}
+.lab:hover{border-color:var(--cy)}
+.lab b{display:block;font-size:13px}
+.lab span{font-size:11.5px;color:var(--grey)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 16px 12px}
+.q .ql{font-size:11px;letter-spacing:.1em;color:var(--am);text-transform:uppercase;margin-bottom:6px}
+.q .qt{font-size:13.5px;font-weight:600;margin-bottom:9px}
+.q button{display:block;width:100%;text-align:left;margin-bottom:6px;font-size:12.8px;padding:8px 10px}
+.q button.ok{border-color:var(--gr);background:#0d2419}
+.q button.no{border-color:var(--rd);background:#2a1017}
+.q .why{font-size:12px;color:var(--grey);margin-top:8px;display:none}
+.q .why.show{display:block}
+#quiz{overflow:auto;flex:1 1 auto;padding-top:12px}
+.q .go{display:inline-block;width:auto;margin-top:10px;background:var(--cy);color:#04121a;border-color:var(--cy);font-weight:650}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,7,14,.35);cursor:pointer;z-index:2}
+.ov.show{display:flex}
+.ov .pb{width:86px;height:86px;border-radius:50%;background:var(--cy);color:#04121a;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 10px 40px rgba(34,184,212,.45)}
+.sc a.cta{margin-left:auto;background:var(--cy);color:#04121a;text-decoration:none;font-weight:650;padding:6px 12px;border-radius:8px;font-size:12.5px;display:none}
+.sc a.cta.show{display:inline-block}
+.sc{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12.5px;color:#b9c6d9;flex-wrap:wrap}
+.badge{border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-size:11px}
+.badge.on{border-color:var(--cy);color:var(--cy)}
+select{font:inherit;font-size:12px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}.col{display:none}.mid{height:auto}}
+</style></head><body>
+<div class="wrap">
+  <aside class="col left">
+    <div class="hd"><h1>GD&amp;T Virtual Lab</h1><p>Interactive instruction · version 1.0.0</p></div>
+    <div id="chap"></div>
+    <div class="below"><h2>Open the simulator</h2><div id="labs"></div></div>
+  </aside>
+  <main class="mid">
+    <div class="stage"><video id="v" playsinline preload="metadata" poster="poster.jpg">
+      <source src="GDT_VirtualLab_instruction.mp4" type="video/mp4"/>
+      <track id="cc" kind="subtitles" srclang="en" label="English" src="captions.vtt" default/>
+    </video><div class="ov" id="ov"><div class="pb">&#9654;</div></div></div>
+    <div class="bar">
+      <button id="pp" class="primary">Play</button>
+      <div class="track" id="track"><div class="fill" id="fill"></div></div>
+      <span class="t"><span id="cur">0:00</span> / <span id="tot">0:00</span></span>
+      <select id="spd"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+      <button id="ccb" class="badge on">CC</button>
+      <button id="qk" class="badge on">Checkpoints</button>
+      <button id="fs">Full screen</button>
+    </div>
+    <div class="sc"><span id="where">Chapter 01 · Welcome to the lab</span><span id="hint" style="color:#61708a">Space plays · ← → seek · C toggles captions</span><a id="cta" class="cta" target="_blank" rel="noopener"></a></div>
+    <div id="quiz"></div>
+  </main>
+  <aside class="col right">
+    <div class="hd"><h1>Transcript</h1><p>Click a line to jump</p></div>
+    <div id="tr"></div>
+  </aside>
+</div>
+<script>
+const D = {"total": 428.166, "app": "lab", "chapters": [{"n": "01", "id": "S1", "title": "Welcome to the lab", "sub": "What this simulator is, and what it is not", "start": 0, "end": 27.307, "lines": [{"t": 0.62, "text": "Welcome to the GD and T Virtual Lab, an interactive three-dimensional laboratory for geometric dimensioning and tolerancing."}, {"t": 8.06, "text": "It teaches ASME Y14.5 concepts through machining, inspection and assembly, and every dimension is in millimetres."}, {"t": 16.011, "text": "There is no login and nothing to install. It runs in the browser, and every number you see is calculated by the model, not typed in."}, {"t": 23.339, "text": "This video shows how to use it, module by module."}], "lab": "", "cta": "Open the lab", "quiz": []}, {"n": "02", "id": "S2", "title": "The screen", "sub": "Parameters, 3D view, drawing, results, four tabs", "start": 27.307, "end": 80.335, "lines": [{"t": 27.927, "text": "The screen has four working areas."}, {"t": 30.224, "text": "Across the top, seven buttons select the module, from the two-block assembly to the assessment tools."}, {"t": 36.224, "text": "On the left, the parameters you may change: sizes, tolerances, material condition modifiers, and the manufactured deviation of each feature."}, {"t": 44.535, "text": "In the centre, the three-dimensional view. Drag to orbit, scroll to zoom, and use the view switches for tolerance zones, section, exploded and transparent views."}, {"t": 54.301, "text": "On the right, the engineering drawing with its feature control frames, and the independent outcomes for size, position, gage and assembly."}, {"t": 62.24, "text": "At the bottom, four tabs: calculations, guided mode, experiment mode, and verification."}, {"t": 67.962, "text": "The learning guide in the header holds the objectives, the procedure and the reflection questions for the module you are in."}, {"t": 73.963, "text": "Every lab repeats this same layout, so once you can read one screen, you can read all seven."}], "lab": "assembly", "cta": "Open lab 1", "quiz": [["Where do you change a tolerance value?", ["In the 3D view", "In the left parameter panel", "In the drawing", "In the export tab"], 1, "The left panel holds every parameter you are allowed to change; the drawing and results are read-only output."], ["Which area reports size, position, gage and assembly separately?", ["The results panel on the right", "The header", "The learning guide", "The progress bar"], 0, "Those are independent outcomes: a part can pass one and fail another, which is the teaching point of the whole lab."]]}, {"n": "03", "id": "S3", "title": "Lab 1 · Two-block assembly", "sub": "MMC bonus, fixed gage, assembly", "start": 80.335, "end": 127.2, "lines": [{"t": 80.955, "text": "Lab one is the two-block assembly: an upper block with two holes, lowered onto two fixed pins."}, {"t": 86.944, "text": "Set the hole and pin limits, the position tolerance, and the material condition modifier."}, {"t": 91.981, "text": "Then move the actual holes off their basic position, and change their actual size."}, {"t": 96.727, "text": "The calculation tab works through every step: size limits, maximum and least material condition, the true position deviation, and the bonus tolerance that material condition allows."}, {"t": 107.465, "text": "The fixed gage check is separate, and this is the teaching point: a part can pass its position tolerance and still fail the functional gage."}, {"t": 115.694, "text": "Press insertion animation to see whether the blocks assemble, and read the minimum clearance for each hole and pin."}, {"t": 122.159, "text": "Then change the placement mode. A conforming part does not always assemble."}], "lab": "assembly", "cta": "Try lab 1", "quiz": [["A hole is produced at its maximum material condition. How much position bonus tolerance is available?", ["Full bonus", "Zero", "Half bonus", "Only with a projected tolerance zone"], 1, "Bonus grows as the feature departs from MMC. At MMC itself the bonus is zero."], ["A part passes its position tolerance but fails the fixed gage. Is that possible?", ["No, the gage is redundant", "Yes — the two checks answer different questions", "Only with LMC modifiers", "Only if the datum is wrong"], 1, "The position tolerance controls the axis of the feature; the fixed gage checks whether a mating part actually assembles."]]}, {"n": "04", "id": "S4", "title": "Lab 2 · Datums & locating", "sub": "3-2-1 locating and the six degrees of freedom", "start": 127.2, "end": 177.551, "lines": [{"t": 127.82, "text": "Lab two builds a datum reference frame from locators on a CNC locating plate."}, {"t": 132.648, "text": "Place three locators on the primary face, two on the secondary, and one on the tertiary, in the order of the feature control frame."}, {"t": 140.053, "text": "The degrees of freedom table shows which of the six are still free, and all six must be removed before a frame exists."}, {"t": 147.366, "text": "Now try a collinear primary layout. The plate is free to rotate, and the remaining degree of freedom is reported with a reason."}, {"t": 154.833, "text": "Switch to the machining scene to add work offset, vice and spindle tram errors, then inspect the result three ways."}, {"t": 162.099, "text": "Method A ignores alignment, method B aligns to the datums, and method C uses a functional gage. They do not always agree, and the comparison table shows why."}, {"t": 171.795, "text": "Ten experiments follow, each asking you to predict the outcome before it is revealed."}], "lab": "datum", "cta": "Try lab 2", "quiz": [["How many locators does a full 3-2-1 datum reference frame use?", ["3", "4", "6", "9"], 2, "Three on the primary, two on the secondary, one on the tertiary."], ["Three locators placed in a straight line on the primary face. What remains free?", ["Nothing", "Rotation about the line", "Translation in X only", "All six degrees of freedom"], 1, "Collinear locators remove translation but not the rotation about their own line, so the frame is under-constrained."]]}, {"n": "05", "id": "S5", "title": "Lab 3 · Position & MMC", "sub": "Virtual condition, bonus, FCF builder", "start": 177.551, "end": 217.622, "lines": [{"t": 178.171, "text": "Lab three isolates position and material condition."}, {"t": 181.478, "text": "Choose a case: the flange coupling pattern, the manifold wall at least material condition, or the bearing housing at regardless of feature size."}, {"t": 189.928, "text": "Set the deviation and the inclination of the feature axis, and read the size, position and virtual condition results side by side."}, {"t": 197.67, "text": "The graphs tab plots the allowed tolerance against the actual size, so you can see exactly where bonus stops helping."}, {"t": 204.681, "text": "The feature control frame builder assembles a frame symbol by symbol, then explains what each symbol changes."}, {"t": 211.552, "text": "Ten experiments with assessment questions follow, in the same format as every other lab."}], "lab": "position", "cta": "Try lab 3", "quiz": [["At least material condition is useful mainly when…", ["the wall must keep a minimum thickness", "the hole must assemble over a pin", "the datum is unstable", "the part is round"], 0, "LMC protects the minimum wall thickness — the classic case is a bore close to the outside surface."], ["What is virtual condition of an internal feature?", ["MMC minus the geometric tolerance", "MMC plus the geometric tolerance", "LMC plus the tolerance", "Basic size"], 0, "For a hole, virtual condition is MMC size minus the position tolerance: the size of the largest pin that is always guaranteed to fit."]]}, {"n": "06", "id": "S6", "title": "Lab 4 · Functional gage", "sub": "Ten-step gage design and the virtual CMM", "start": 217.622, "end": 259.601, "lines": [{"t": 218.242, "text": "Lab four designs a functional gage in ten guided steps."}, {"t": 222.06, "text": "Select the component, interpret the drawing, fix the datum precedence and the simulators, then compute maximum material condition and virtual condition."}, {"t": 231.021, "text": "The gage element size and its basic position follow directly from those numbers."}, {"t": 235.837, "text": "Assemble the gage and insert the part. Go and no-go decisions are reported, and the part size still has to be checked separately."}, {"t": 242.526, "text": "Four modes, guided, experiment, challenge and quality inspector, change how much help you are given."}, {"t": 248.91, "text": "The virtual CMM takes points and fits them by least squares with probe compensation, while the instruments tab adds resolution and uncertainty for conventional tools."}], "lab": "gage", "cta": "Try lab 4", "quiz": [["The gage element for a hole at MMC with a position tolerance is sized at…", ["the hole MMC", "the virtual condition of the hole", "the hole LMC", "the basic size"], 1, "A functional gage pin is made to the virtual condition of the feature it checks."], ["Why must size still be checked with a gauge or micrometer?", ["The functional gage only checks the boundary, not the actual size", "The gage replaces size inspection", "Because MMC is not defined", "Because the CMM is more accurate"], 0, "A functional gage verifies the boundary; the two-point size limits of the feature still need a separate check."]]}, {"n": "07", "id": "S7", "title": "Lab 5 · Form, orientation, runout", "sub": "Five workpieces, error sources, polar plots", "start": 259.601, "end": 302.992, "lines": [{"t": 260.221, "text": "Lab five covers form, orientation and runout on five workpieces."}, {"t": 264.863, "text": "Choose a category, then a case: a stepped shaft on a rotating spindle, a mounting plate, a bearing housing, an L bracket, or a thin-wall pocket."}, {"t": 274.474, "text": "Switch individual turning errors, such as eccentricity, bend, ovality, lobing and waves, and watch circularity, runout and cylindricity respond."}, {"t": 284.84, "text": "Circular runout and total runout differ only by how much of the surface the indicator sweeps, and the results show it."}, {"t": 291.061, "text": "The graphs tab draws polar and indicator plots, and the surface map shows the same deviation over the whole surface or in section."}, {"t": 298.687, "text": "Twelve experiments follow, each with a prediction and a check."}], "lab": "form", "cta": "Try lab 5", "quiz": [["Circular runout is measured…", ["over the whole surface", "on a single circular element", "across the diameter", "on the datum axis"], 1, "Circular runout samples one circle; total runout sweeps the whole surface as the part rotates and the indicator traverses."], ["Eccentricity of a turned shaft shows up most directly as…", ["circularity error", "runout error", "straightness error", "flatness error"], 1, "An offset axis makes the surface rise and fall once per revolution — that is runout, not roundness."]]}, {"n": "08", "id": "S8", "title": "Lab 6 · Industrial cases", "sub": "Five components, setup errors, stack-up, troubleshooting", "start": 302.992, "end": 344.609, "lines": [{"t": 303.612, "text": "Lab six puts the same engine inside five industrial components: a hydraulic manifold, a five-axis blade, a gear and shaft, a punch and die, and a bearing and shaft."}, {"t": 314.976, "text": "Click a feature control frame in the drawing to highlight the feature in three dimensions and its row in the results."}, {"t": 321.372, "text": "The process plan runs the setups in order, so a setup error propagates into every characteristic it affects."}, {"t": 328.011, "text": "The stack-up tab compares worst case, root sum square, and a seeded Monte Carlo, with the distributions made explicit."}, {"t": 335.23, "text": "Statistics, surface deviation and seven troubleshooting scenarios follow, and the report tab exports the results as CSV or JSON."}], "lab": "ind", "cta": "Try lab 6", "quiz": [["Which stack-up method is normally the most optimistic?", ["Worst case", "Root sum square", "Monte Carlo with real distributions", "All are equal"], 1, "RSS assumes independent, centred distributions and gives a smaller total than worst case; Monte Carlo with biased processes can be worse than either."], ["A setup error on a five-axis part affects…", ["only the feature machined in that setup", "every characteristic that setup influences", "only the datum", "nothing measurable"], 1, "Setup errors propagate into every characteristic produced while that setup is active, which the process plan shows."]]}, {"n": "09", "id": "S9", "title": "Lab 7 · Assessment & course tools", "sub": "Practice, assessments, reports, Moodle export", "start": 344.609, "end": 389.543, "lines": [{"t": 345.229, "text": "Lab seven is the assessment and course layer."}, {"t": 348.153, "text": "Practise any question template with instant feedback, or work a virtual practical task with a measurement panel."}, {"t": 354.757, "text": "In my assessments, the paper is generated in your browser, answers save automatically, and one submission is recorded."}, {"t": 361.408, "text": "Enter your profile, track progress by topic, and build a structured lab report from the views you captured."}, {"t": 367.524, "text": "As lecturer, build an assessment with levels, modules, practicals and a deadline, then publish it."}, {"t": 373.478, "text": "Export marks, topic competency and course outcome attainment as CSV, and generate the Moodle grade import template."}, {"t": 381.441, "text": "In standalone mode all data stays in this browser, so treat it as a learning tool, not a secure examination system."}], "lab": "assess", "cta": "Try lab 7", "quiz": [["In standalone mode, where does student work live?", ["On the server", "In this browser", "In Moodle", "In a CSV file"], 1, "Everything is kept in browser storage, so it is a learning tool rather than a secure examination system."], ["Which export is generated for the Moodle gradebook?", ["A PDF report", "A CSV in the Moodle import template", "An XML backup", "A screenshot"], 1, "The export tab produces the Moodle-compatible CSV, along with marks and topic competency."]]}, {"n": "10", "id": "S10", "title": "Embedding & wrap-up", "sub": "Iframe links, capture for report, next steps", "start": 389.543, "end": 428.166, "lines": [{"t": 390.163, "text": "To place a lab inside your own course page, add embed equals one and the lab name to the link, then put it in an iframe."}, {"t": 397.719, "text": "Embed mode hides the header, so students see only the simulator."}, {"t": 401.7, "text": "For assessed work, give students the standalone link instead, because browsers can restrict storage inside an embedded page."}, {"t": 409.244, "text": "Press capture view for report in any lab to keep the drawing and the three-dimensional view for the lab report."}, {"t": 414.966, "text": "That is the whole tour. Choose a lab, read the drawing, change one parameter, predict the outcome, then check it."}, {"t": 422.259, "text": "The guides, the verification report and the deployment notes are all included with the release."}], "lab": "assembly", "cta": "Open embed mode", "quiz": [["Which two things turn the app into an embeddable page?", ["a login and an API key", "embed=1 and the lab name", "a build flag and a theme", "a database and a server"], 1, "The link carries both: the lab selects the module, embed=1 hides the application header."], ["Why give students the standalone link for assessed work?", ["It looks better", "Browsers can restrict storage inside an iframe", "It is faster", "Embed mode removes the drawing"], 1, "Third-party storage restrictions can block saving inside an embedded frame, so assessments should run standalone."]]}]};
+const v = document.getElementById('v'), fmt = s => { s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const fill=document.getElementById('fill'), cur=document.getElementById('cur'), tot=document.getElementById('tot');
+function seekTo(t){
+  const go=()=>{ try{ v.currentTime=t; }catch(e){} v.play(); };
+  if(v.seekable.length && v.readyState>=1) go();
+  else { v.addEventListener('canplay',go,{once:true}); }
+}
+const chapEl=document.getElementById('chap'), trEl=document.getElementById('tr'), labsEl=document.getElementById('labs'), quizEl=document.getElementById('quiz');
+tot.textContent = fmt(D.total);
+let ccOn=true, quizOn=true, answered={};
+
+// chapter list
+D.chapters.forEach((c,i)=>{
+  const d=document.createElement('div'); d.className='ch'; d.dataset.i=i;
+  d.innerHTML=`<div class="no">${c.n}</div><div><div class="tt">${c.title}</div><div class="ss">${c.sub}</div></div><div class="dur">${fmt(c.end-c.start)}</div>`;
+  d.onclick=()=>seekTo(c.start+0.01);
+  chapEl.appendChild(d);
+});
+// single entry point; the contextual "Try lab" button sits under the video
+const a0=document.createElement('a'); a0.className='lab'; a0.target='_blank'; a0.rel='noopener';
+a0.href = D.app + '/?lab=assembly';
+a0.innerHTML='<b>Open the simulator \u2192</b><span>lab 1 opens first; use the tabs for the other six</span>';
+labsEl.appendChild(a0);
+// transcript
+const lines=[]; D.chapters.forEach((c,ci)=>c.lines.forEach(l=>lines.push({...l, ch:ci})));
+const firstLine = D.chapters.map(c => lines.findIndex(l => l.ch === D.chapters.indexOf(c)));
+lines.forEach(l=>{
+  const d=document.createElement('div'); d.className='tr'; d.dataset.t=l.t;
+  d.innerHTML=`<span class="ts">${fmt(l.t)}</span>${l.text}`;
+  d.onclick=()=>seekTo(l.t+0.02);
+  trEl.appendChild(d);
+});
+const trNodes=[...trEl.children], chNodes=[...chapEl.children];
+
+function active(){
+  // (chapter change clears stale checkpoint cards)
+  const t=v.currentTime;
+  let ci=0; D.chapters.forEach((c,i)=>{ if(t>=c.start-0.05) ci=i; });
+  let li=0; lines.forEach((l,i)=>{ if(t>=l.t-0.12) li=i; });
+  if(t < D.chapters[ci].start + 1.1 && firstLine[ci] >= 0) li = firstLine[ci];
+  chNodes.forEach((n,i)=>n.classList.toggle('on',i===ci));
+  trNodes.forEach((n,i)=>n.classList.toggle('on',i===li));
+  document.getElementById('where').textContent = `Chapter ${D.chapters[ci].n} · ${D.chapters[ci].title}`;
+  const cta=document.getElementById('cta'), cur=D.chapters[ci];
+  if(cur.lab){ cta.href=D.app+'/?lab='+cur.lab+(cur.id==='S10'?'&embed=1':''); cta.textContent=cur.cta+' \u2192'; cta.classList.add('show'); }
+  else { cta.classList.remove('show'); }
+  const ln=trNodes[li];
+  if(ln){
+    const box=trEl, top=ln.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;
+    if(top<box.scrollTop+8||top>box.scrollTop+box.clientHeight-70) box.scrollTo({top:Math.max(0,top-100),behavior:'smooth'});
+  }
+  if(ci!==active.ci){ active.ci=ci; if(quizOn) quizEl.innerHTML=''; }
+  return ci;
+}
+
+// checkpoints
+function renderQuiz(ci){
+  const c=D.chapters[ci]; quizEl.innerHTML='';
+  if(!quizOn||!c.quiz.length) return;
+  c.quiz.forEach((q,qi)=>{
+    const key=c.id+':'+qi, el=document.createElement('div'); el.className='q';
+    el.innerHTML=`<div class="ql">Checkpoint · ${c.n}</div><div class="qt">${q[0]}</div>`;
+    q[1].forEach((opt,oi)=>{
+      const b=document.createElement('button'); b.textContent=opt;
+      b.onclick=()=>{
+        if(answered[key]) return; answered[key]=true;
+        [...el.querySelectorAll('button')].forEach((x,j)=>{ if(j===q[2]) x.classList.add('ok'); else if(j===oi) x.classList.add('no'); });
+        el.querySelector('.why').classList.add('show');
+      };
+      el.appendChild(b);
+    });
+    const why=document.createElement('div'); why.className='why'; why.textContent=q[3]; el.appendChild(why);
+    if(qi===c.quiz.length-1){
+      const go=document.createElement('button'); go.className='go'; go.textContent='Continue watching \u25B6';
+      go.onclick=()=>{ quizEl.innerHTML=''; v.play(); };
+      el.appendChild(go);
+    }
+    quizEl.appendChild(el);
+  });
+}
+function maybePause(){
+  if(!quizOn) return;
+  const t=v.currentTime;
+  for(const c of D.chapters){
+    if(c.quiz.length && Math.abs(t-c.end)<0.35 && !answered['pause:'+c.id]){
+      answered['pause:'+c.id]=true; v.pause(); renderQuiz(D.chapters.indexOf(c)); break;
+    }
+  }
+}
+
+document.getElementById('pp').onclick=()=>{ v.paused?v.play():v.pause(); };
+v.onplay=()=>document.getElementById('pp').textContent='Pause';
+v.onpause=()=>document.getElementById('pp').textContent='Play';
+v.ontimeupdate=()=>{ cur.textContent=fmt(v.currentTime); fill.style.width=(v.currentTime/D.total*100)+'%'; active(); maybePause(); };
+v.onloadedmetadata=()=>{ tot.textContent=fmt(v.duration||D.total); };
+document.getElementById('track').onclick=e=>{ const r=e.currentTarget.getBoundingClientRect(); seekTo((e.clientX-r.left)/r.width*(v.duration||D.total)); };
+D.chapters.forEach(c=>{ const d=document.createElement('div'); d.className='tick'; d.style.left=(c.start/D.total*100)+'%'; document.getElementById('track').appendChild(d); });
+document.getElementById('spd').onchange=e=>{ v.playbackRate=parseFloat(e.target.value); };
+document.getElementById('ccb').onclick=e=>{ ccOn=!ccOn; e.target.classList.toggle('on',ccOn); for(const tr of v.textTracks){ tr.mode = ccOn?'showing':'hidden'; } };
+document.getElementById('qk').onclick=e=>{ quizOn=!quizOn; e.target.classList.toggle('on',quizOn); if(!quizOn) quizEl.innerHTML=''; else renderQuiz(active()); };
+document.getElementById('fs').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT') return;
+  if(e.code==='Space'){ e.preventDefault(); v.paused?v.play():v.pause(); }
+  if(e.code==='ArrowRight'){ v.currentTime+=5; }
+  if(e.code==='ArrowLeft'){ v.currentTime-=5; }
+  if(e.key==='c'||e.key==='C'){ document.getElementById('ccb').click(); }
+});
+v.addEventListener('loadedmetadata',()=>{ for(const tr of v.textTracks){ tr.mode='showing'; } });
+const ov=document.getElementById('ov');
+ov.onclick=()=>{ ov.classList.remove('show'); v.play(); };
+v.addEventListener('playing',()=>ov.classList.remove('show'));
+v.play().catch(()=>ov.classList.add('show'));
+document.getElementById('pp').addEventListener('click',()=>setTimeout(()=>{ if(v.paused&&v.currentTime<0.5) ov.classList.add('show'); },300));
+</script></body></html>
