@@ -47,8 +47,9 @@ main{padding:16px clamp(12px,2vw,26px) 34px;max-width:1240px}
 figure{margin:0;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;line-height:0}
 .detail{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;height:100%}
 .detail .cap{padding:10px 14px 0;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.crop{position:relative;width:100%;flex:1 1 auto;min-height:200px;background:#05080e no-repeat center/cover}
+.crop{position:relative;width:100%;flex:1 1 auto;min-height:240px;background:#05080e no-repeat center/cover}
 .crop.empty{display:none}
+.crop:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,14,.55) 0,rgba(5,8,14,0) 4%,rgba(5,8,14,0) 94%,rgba(5,8,14,.55) 100%)}
 .detail .body{padding:6px 14px 14px}
 .detail .lb{font-weight:700;font-size:15px;color:var(--cy);display:block;margin:2px 0 6px}
 .detail .tx{color:var(--ink);font-size:14.5px;line-height:1.6;margin:0}
@@ -193,16 +194,21 @@ function goChapter(i, step){
 }
 function esc(t){ return String(t||'').replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 
-function cropFor(box){
-  // 16:9 crop at 1:1 pixels around the hotspot, padded, clamped to the screen
-  const W=D.W, H=D.H, PAD=.6;
-  let [x0,y0,x1,y1]=box;
-  let w=x1-x0, h=y1-y0;
-  let cw=Math.max(w*(1+PAD), 560), ch=cw*9/16;
-  if (ch < h*(1+PAD)) { ch=h*(1+PAD); cw=ch*16/9; }
-  let cx=(x0+x1)/2, cy=(y0+y1)/2;
-  let left=Math.min(Math.max(cx-cw/2, 0), W-cw), top=Math.min(Math.max(cy-ch/2, 0), H-ch);
-  if (cw>=W) { cw=W; left=0; }
+function cropFor(box, aspect){
+  // crop window with the panel's own aspect ratio, hugging the hotspot: no clipping, max magnification
+  const W=D.W, H=D.H, PAD=.55;
+  const [x0,y0,x1,y1]=box;
+  // text continues to the right of a label, so extend that way more than to the left
+  const bw0=(x1-x0), bh0=(y1-y0);
+  const cx0=x0-0.25*bw0, cx1=x1+0.90*bw0, cy0=y0-PAD*bh0, cy1=y1+PAD*bh0;
+  const w=Math.max(cx1-cx0, 250), h=Math.max(cy1-cy0, 140);
+  const a = aspect || 16/9;
+  let ch = Math.max(h, w/a), cw = a*ch;
+  if (cw > W) { cw = W; ch = cw/a; }
+  if (ch > H) { ch = H; cw = ch*a; }
+  const cx=(cx0+cx1)/2, cy=(cy0+cy1)/2;
+  const left=Math.min(Math.max(cx-cw/2, 0), Math.max(0,W-cw));
+  const top=Math.min(Math.max(cy-ch/2, 0), Math.max(0,H-ch));
   return {cw, ch, left, top};
 }
 let cropState={img:null, box:null};
@@ -210,15 +216,13 @@ function drawCrop(){
   const crop=$('#crop');
   if (!cropState.box){ crop.classList.add('empty'); $('#cap').textContent='Whole screen'; return; }
   crop.classList.remove('empty');
-  const {cw,ch,left,top}=cropFor(cropState.box);
   const bw=crop.clientWidth||480, bh=crop.clientHeight||270;
-  const s=Math.max(bw/cw, bh/ch);              // cover the panel with the crop
+  const {cw,ch,left,top}=cropFor(cropState.box, bw/bh);
+  const s=bw/cw;                                 // exact: fits both axes
   const iw=D.W*s, ih=D.H*s;
   crop.style.backgroundImage=`url('${cropState.img}')`;
   crop.style.backgroundSize=`${iw.toFixed(1)}px ${ih.toFixed(1)}px`;
-  const px=(left*s)/Math.max(1e-6, iw-bw)*100;
-  const py=(top*s)/Math.max(1e-6, ih-bh)*100;
-  crop.style.backgroundPosition=`${px.toFixed(3)}% ${py.toFixed(3)}%`;
+  crop.style.backgroundPosition=`${(left*s/Math.max(1e-6, iw-bw)*100).toFixed(3)}% ${(top*s/Math.max(1e-6, ih-bh)*100).toFixed(3)}%`;
   $('#cap').textContent='Close-up of the '+cropState.box_label.toLowerCase();
 }
 window.addEventListener('resize', drawCrop);
